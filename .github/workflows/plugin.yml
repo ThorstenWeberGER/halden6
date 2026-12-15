@@ -98,12 +98,12 @@ jobs:
         timeout-minutes: 5
         with:
           name: Halden6-vst3-windows
-      - name: The version must match plugin/CMakeLists.txt
+      - name: The built zip must carry the release version
         env:
           INPUT_VERSION: ${{ inputs.release }}
         run: |
           if [ -n "$INPUT_VERSION" ]; then version="${INPUT_VERSION#v}"; else version="${GITHUB_REF_NAME#v}"; fi
-          test -f "Halden6-vst3-$version.zip" || { echo "Version $version, but the build is $(ls Halden6-vst3-*.zip). Set the version in plugin/CMakeLists.txt."; exit 1; }
+          test -f "Halden6-vst3-$version.zip" || { echo "Version $version, but the build is $(ls Halden6-vst3-*.zip)."; exit 1; }
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: Publish the GitHub release with the zip
         env:
