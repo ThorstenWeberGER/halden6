@@ -1,17 +1,16 @@
 # Halden 6 sound engine (Faust)
 
-`halden6.dsp` is the synth voice (oscillators, PWM, sub, noise, a Juno-60 style
-4-pole filter, envelope, LFO) plus the effect after the voices: HPF, the Juno-60
-chorus, output gain and a peak limiter. It is written in [Faust](https://faust.grame.fr)
-and built from blocks of the Faust standard libraries. The filter and the envelope
-are written out in the file. Levels, curves and resonance are fitted to recordings
-of a real Juno-60 from [Andy Harman's Juno60 analysis](https://github.com/pendragon-andyh/Juno60).
-The filter's input share in the resonance path and the chorus filters come
-from the Juno-60 circuit; the sources are listed in `../THIRD-PARTY.md`.
+`halden6.dsp` holds the synth voice and the effect after the voices. It is
+written in [Faust](https://faust.grame.fr) and built from blocks of the Faust
+standard libraries. The filter and the envelope are written out in the file.
+
+The voice has oscillators, PWM, sub, noise, a Juno-60 style 4-pole filter, an
+envelope and an LFO. The effect has an HPF, the Juno-60 chorus, output gain and
+a peak limiter.
 
 | File | What it is |
 |---|---|
-| `halden6.dsp` | The voice, plus the effect after the voices: HPF, chorus, output gain and limiter. Edit this to change the sound. |
+| `halden6.dsp` | The voice, plus the effect after the voices. Edit this to change the sound. |
 | `halden6-dsp.js` | Generated: the compiled WebAssembly, embedded so `index.html` works from disk. |
 | `build.mjs` | Compiles `halden6.dsp` and refreshes `halden6-dsp.js` and `../vendor/faustwasm.js`. |
 
@@ -22,6 +21,13 @@ cd Halden6/dsp
 npm install      # once; installs @grame/faustwasm (pinned)
 npm run build
 ```
+
+## Where the values come from
+
+Levels, curves and resonance are fitted to recordings of a real Juno-60 from
+[Andy Harman's Juno60 analysis](https://github.com/pendragon-andyh/Juno60).
+The filter's input share in the resonance path and the chorus filters come
+from the Juno-60 circuit. `../THIRD-PARTY.md` lists the sources.
 
 ## Later: VST3 plugin
 

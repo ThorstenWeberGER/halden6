@@ -6,24 +6,15 @@
 classic of the 1980s. It runs in any browser, on a phone too, and as a
 plugin in Ableton Live.**
 
+The browser version is one web page. Behind it sits a real sound engine with
+six voices. The same engine also runs as a VST3 plugin in Ableton Live on
+Windows. Both versions sound the same, note for note.
+
 Play it now: **https://thorstenweberger.github.io/halden6/** Tap once to
 start the sound, then play the keys.
 
 Plugin for Ableton Live on Windows:
 **[Download Halden6-vst3-windows.zip](https://github.com/ThorstenWeberGER/halden6/releases/latest/download/Halden6-vst3-windows.zip)**
-
-## Why I built it
-
-I love synthesizers. The Juno-60 is one of my favourites: a simple voice, a
-warm filter and a chorus that makes every chord shimmer.
-
-What I could not find was a modern version of that experience. I wanted a
-panel that looks good on a laptop and on a large studio screen, an
-arpeggiator built in, and no installation. So I built it.
-
-Halden 6 is one web page. Behind it sits a real sound engine with six
-voices. The same engine also runs as a VST3 plugin in Ableton Live on
-Windows. Both versions sound the same, note for note.
 
 ## What you get
 
@@ -31,7 +22,7 @@ Windows. Both versions sound the same, note for note.
 - **100 sounds.** Bass, leads, pads, strings, bells and more, in about 50
   styles from Italo disco to synthwave. Search them from the top bar.
 - **An arpeggiator.** It plays the keys you hold, or a 16-step pattern you
-  write or record. Seven patterns in classic 80s styles are included.
+  write or record. It comes with seven patterns in classic 80s styles.
 - **MIDI.** Plug in a keyboard and play. Any hardware knob can take over any
   control on the panel.
 - **A panel that fits every screen.** It grows on a big monitor and wraps into
@@ -46,6 +37,19 @@ see the change before you hear it.
 
 ![Close-ups of the DCO, ENV, LFO and VCF sections with the preset "Synthwave Lead": saw plus pulse waveform, an envelope with 20 ms attack, a 4 Hz sine LFO with a 600 ms delay fade-in, and a 2.2 kHz filter curve with a resonance peak](docs/images/graphs.png)
 
+![The panel in the three skins side by side: Studio with a dark faceplate and red sections, Neon in violet and orange, Daylight as a light panel with green traces](docs/images/skins.png)
+
+The [guide](docs/guide.md) explains every control, MIDI learn and the code.
+
+## Why I built it
+
+I love synthesizers. The Juno-60 is one of my favourites: a simple voice, a
+warm filter and a chorus that makes every chord shimmer.
+
+What I could not find was a modern version of that experience. I wanted a
+panel that looks good on a laptop and on a large studio screen, an
+arpeggiator built in, and no installation. So I built it.
+
 ## How the sound was made
 
 **The sound was not tuned by ear. It was measured.**
@@ -55,16 +59,16 @@ about 80 recordings. We played the same notes through Halden 6 and
 compared the two, again and again, until they matched.
 
 - **The filter.** On a Juno-60, resonance makes a note sing. The recordings
-  show how strongly: up to 18 dB at the top. Halden 6 now matches each
-  step within 1 dB. At the top it starts to whistle on its own, like the
+  show how strongly: up to 18 dB at the top. Halden 6 matches each step
+  within 1 dB. At the top it starts to whistle on its own, like the
   original.
 - **The envelope.** In the Juno, notes swell and fade like a charging
   capacitor, not in straight lines. Halden 6 follows the same curves.
 - **The levels.** Saw, pulse, sub-oscillator and noise sit at the same
   levels as on the Juno.
 - **The chorus.** This is the Juno's famous shimmer. Its two modes match the
-  recordings within about 1 dB on average. Both buttons together give the Juno's own
-  fast vibrato.
+  recordings within about 1 dB on average. Both buttons together give the
+  Juno's own fast vibrato.
 
 Where the recordings left gaps, the Juno's circuit filled them. Published
 component values show two things. The filter keeps more bass at high
@@ -80,21 +84,6 @@ Two choices were deliberate:
 The extras the Juno never had stay on the panel: reverb, a drive control
 called Texture, and a bell-like FM layer. Set to zero, Halden 6 is a
 Juno-60.
-
-![The panel in the three skins side by side: Studio with a dark faceplate and red sections, Neon in violet and orange, Daylight as a light panel with green traces](docs/images/skins.png)
-
-## Who may use it, and how
-
-**Halden 6 is free software under the GNU Affero General Public License
-v3.0.** In plain words:
-
-- **Make music with it**, commercial music too. Your music is yours.
-- **Change it and share it.** If you share a changed version, or run one on a
-  website, publish its source code under the same licence.
-- **Parts from others** are listed in [THIRD-PARTY.md](THIRD-PARTY.md).
-
-Halden 6 is not linked to Roland. Juno and Juno-60 are trademarks of Roland
-Corporation. VST is a trademark of Steinberg Media Technologies GmbH.
 
 ## The plugin for Ableton Live
 
@@ -119,5 +108,15 @@ The plugin runs on Windows 11 (or Windows 10 with the WebView2 Runtime).
 System Folders" and click Rescan. Drop Halden 6, under Plug-Ins > Halden, on
 a MIDI track.
 
-**More detail:** every control, MIDI learn and the code are explained in the
-[guide](docs/guide.md).
+## Who may use it, and how
+
+**Halden 6 is free software under the GNU Affero General Public License
+v3.0.** In plain words:
+
+- **Make music with it**, commercial music too. Your music is yours.
+- **Change it and share it.** If you share a changed version, or run one on a
+  website, publish its source code under the same licence.
+- **Parts from others** are listed in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+Halden 6 is not linked to Roland. Juno and Juno-60 are trademarks of Roland
+Corporation. VST is a trademark of Steinberg Media Technologies GmbH.
