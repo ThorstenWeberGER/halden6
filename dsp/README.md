@@ -16,11 +16,18 @@ a peak limiter.
 
 ## Rebuild after editing `halden6.dsp`
 
+Run these from the repository root, in this order. `../CLAUDE.md` lists the
+same steps and says CI fails if one is skipped.
+
 ```
-cd Halden6/dsp
-npm install      # once; installs @grame/faustwasm (pinned)
-npm run build
+cd dsp && npm ci && npm run build && cd ..                  # web engine (dsp/halden6-dsp.js)
+FAUST=/path/to/faust node plugin/tools/generate.mjs --dsp   # plugin C++ (needs Faust 2.88.0)
+node plugin/tools/generate.mjs --check                      # generated files up to date
+node plugin/tools/check.mjs                                 # web vs plugin: mappings, sound, arp
 ```
+
+`npm ci` installs the pinned `@grame/faustwasm`. No Linux package has Faust
+2.88.0; `../CLAUDE.md` shows how to build it.
 
 ## Where the values come from
 
@@ -29,12 +36,14 @@ Levels, curves and resonance are fitted to recordings of a real Juno-60 from
 The filter's input share in the resonance path and the chorus filters come
 from the Juno-60 circuit. `../THIRD-PARTY.md` lists the sources.
 
-## Later: VST3 plugin
+## The VST3 plugin
 
 The same `halden6.dsp` compiles to C++ with the Faust compiler (`faust -lang cpp`).
-The plan is to use that inside a JUCE VST3 plugin for Ableton Live, while the web
-version keeps using the WebAssembly build. Both builds share this one file.
-See [../docs/plugin-plan.md](../docs/plugin-plan.md).
+The JUCE VST3 plugin for Ableton Live in `../plugin/` runs that C++, while the
+web version keeps using the WebAssembly build. Both builds share this one file.
+The generated C++ is committed as `Halden6Voice.h` and `Halden6Effect.h` in
+`../plugin/Source/generated/`. See [../plugin/README.md](../plugin/README.md)
+and [../docs/plugin-plan.md](../docs/plugin-plan.md).
 
 ## Licences
 

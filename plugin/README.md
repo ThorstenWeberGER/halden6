@@ -1,7 +1,7 @@
 # Halden 6 VST3 plugin
 
 The same synth as the web version, as a VST3 instrument for Ableton Live on
-Windows. Phases 1 to 5 of [../docs/plugin-plan.md](../docs/plugin-plan.md) are
+Windows. All phases of [../docs/plugin-plan.md](../docs/plugin-plan.md) are
 built:
 
 - It plays from MIDI.
@@ -39,14 +39,20 @@ See the main [README](../README.md#the-plugin-for-ableton-live) and the [guide](
 ## After changing the sound or the panel
 
 ```
-cd dsp && npm install && cd ..           # once
-node plugin/tools/generate.mjs           # panel.js, presets.js or arp-patterns.js changed
-node plugin/tools/generate.mjs --dsp     # halden6.dsp changed: needs the Faust compiler on PATH
-node plugin/tools/check.mjs              # plugin and web version still agree?
+cd dsp && npm ci && cd ..                                   # once: the pinned Faust build tools
+cd dsp && npm run build && cd ..                            # halden6.dsp changed: web engine (dsp/halden6-dsp.js)
+FAUST=/path/to/faust node plugin/tools/generate.mjs --dsp   # halden6.dsp changed: plugin C++ (needs Faust 2.88.0)
+node plugin/tools/generate.mjs                              # panel.js, presets.js or arp-patterns.js changed
+node plugin/tools/generate.mjs --check                      # generated files up to date
+node plugin/tools/check.mjs                                 # plugin and web version still agree?
 ```
 
-If you change a mapping in `synth.js`, change `Source/Mappings.h` the same way.
-`check.mjs` fails until they agree.
+`--dsp` also writes the files that plain `generate.mjs` writes. Without
+`FAUST=`, it looks for `faust` on PATH. No Linux package has Faust 2.88.0;
+`../CLAUDE.md` shows how to build it.
+
+If you change a mapping in `dspValues()` in `mapping.js`, change
+`Source/Mappings.h` the same way. `check.mjs` fails until they agree.
 
 ## Build and test by hand
 
@@ -73,8 +79,8 @@ automation list ("VCF Freq", "ENV A"). Its ID is the control id from
 Live sets lose that setting.
 
 Not parameters: Panic (the panel button, or MIDI All Notes Off), the pitch
-wheel (MIDI pitch bend) and the arpeggiator with its BPM (phase 4). LFO tempo
-sync follows Live's tempo.
+wheel (MIDI pitch bend) and the BPM. The plugin follows Live's tempo, for the
+arp and for LFO tempo sync.
 
 ## Arpeggiator
 
@@ -112,7 +118,7 @@ not per Live set.
 First raise the version shown in the panel (`index.html`, "poly synth · v0.2")
 and the default in `CMakeLists.txt`. Then on GitHub open **Actions > Plugin >
 Run workflow**, choose `main` and enter the version, e.g. `0.2.0`. Or push a
-tag (`git tag v0.1.1 && git push origin v0.1.1`).
+tag (`git tag v0.2.0 && git push origin v0.2.0`).
 
 GitHub Actions then:
 
@@ -120,13 +126,15 @@ GitHub Actions then:
 2. Builds on Windows.
 3. Runs pluginval and the checks.
 4. Creates the tag if needed.
-5. Publishes `Halden6-vst3-0.1.1.zip` as a GitHub release.
+5. Publishes a GitHub release with the zip twice: `Halden6-vst3-0.2.0.zip`
+   and `Halden6-vst3-windows.zip`. The second name never changes, so the
+   download link in the main README always gets the newest release.
 
 The zip holds the plugin, `LICENSE.txt`, `THIRD-PARTY.md` and a `README.txt`
 with the install steps and the source link the AGPL asks for. A release made
-by hand on github.com gets the zip attached instead. No file needs editing for
-a release; the version in `CMakeLists.txt` is only the default for local
-builds.
+by hand on github.com gets both zips attached instead. The release takes its
+version from the button or the tag. The default in `CMakeLists.txt` is the
+version for local builds.
 
 Every push also builds the zip (kept with the Actions run) and runs pluginval
 at strictness level 5.
